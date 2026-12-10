@@ -1,6 +1,6 @@
 # AI Job Application Tracker
 
-An automated job search and application tracking system built with **NestJS, PostgreSQL, Docker, n8n, Gemini AI, and Google Sheets**.
+An automated job search and application tracking system built with **NestJS, PostgreSQL, Prisma, Docker, n8n, Gemini AI, and Google Sheets**.
 
 ![n8n workflow showing Outlook, Gemini, and Google Sheets automation](data/work-flow.png)
 
@@ -8,8 +8,8 @@ An automated job search and application tracking system built with **NestJS, Pos
 
 ## Architecture & Tech Stack
 
-- **Backend:** NestJS (TypeScript) with local testing and unit/e2e test setup.
-- **Database:** PostgreSQL running locally via Docker Compose.
+- **Backend:** NestJS (TypeScript) with local testing and e2e setup.
+- **Database:** PostgreSQL running locally via Docker Compose, managed with Prisma ORM.
 - **Automation & Orchestration:** n8n for workflow pipelines (Outlook email ingestion, Gemini AI extraction, and Google Sheets updates).
 - **AI Engine:** Google Gemini for parsing job alerts, confirmation emails, and status updates.
 
@@ -30,7 +30,11 @@ pg_isready -h localhost -p 5432
 ```
 ![Database connection test via command line](data/db-conection-test-via-cmd.png)
 
-### 2. Backend & Testing Setup
+### 2. Prisma Setup & DB Configuration
+Configured Prisma ORM (adapting from legacy v6/v7 commands to the modern approach) to interactively initialize connection files (`db.ts`, `contract.d.ts`, etc.):
+![Prisma setup verification test](data/prisma-setup-test.png)
+
+### 3. Backend & Testing Setup
 Navigate to the backend directory, install dependencies, and run test suites:
 ```bash
 cd backend
